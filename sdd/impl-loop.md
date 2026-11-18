@@ -1,14 +1,15 @@
 # 實作迴圈
 
-> 每條任務跑一輪。角色分工：便宜模型做、強模型審、同一個做的修。
+> 每條任務跑一輪。角色分工：實作 agent 做、review agent 審、同一個做的修、主 agent 親自跑守門。
 > 兩支 agent 都不帶 session 的記憶與 hook，所以「實作 code 模式」「review 前提」要原文貼進 prompt。
 
 ## 一輪的步驟
 
-1. **實作**：派實作 agent（model `sonnet`）。prompt 內容：該則 `規格.md` 全文、`任務.md` 這一條、repo 的 AGENTS.md／README 路徑、下方「實作 code 模式」全文。要求回報改了哪些檔、跑了哪些守門指令、測試結果。
-2. **review**：派 review agent（model `opus`）。只讀 code 不跑指令；只審這次的 diff（`git diff` 加新增檔），不審既有檔；先讀整份 `規格.md` 當對照。prompt 內容：`code-review-checklist.md` 全文。
-3. **修正**：有必修項目時，用 SendMessage 讓**同一個**實作 agent 修（延續 context），opus 再審一次。最多一輪，還不過就停下來給使用者決定。
-4. **回報**：給使用者改了哪些檔、review 結論、守門指令結果。等使用者核對後才勾 `任務.md`。
+1. **實作**：派實作 agent（model `opus`）。prompt 內容：該則 `規格.md` 全文、`任務.md` 這一條、repo 的 AGENTS.md／README 路徑、`engineering-style.md` 路徑、repo 有框架附錄時加 `frameworks/<框架>.md` 路徑、下方「實作 code 模式」全文。要求回報改了哪些檔、跑了哪些守門指令、測試結果。
+2. **守門**：主 agent 自己跑一次守門指令，不採信實作 agent 的回報。全綠才派 review；有紅的退回同一個實作 agent 修。repo 缺哪些指令（如沒有 typecheck）在回報裡照實列，不默默略過。
+3. **review**：派 review agent（model `opus`）。只讀 code 不跑指令；只審這次的 diff（`git diff` 加新增檔），不審既有檔；先讀整份 `規格.md` 當對照。prompt 內容：`code-review-checklist.md` 全文；repo 有框架附錄時加附錄路徑。
+4. **修正**：有必修項目時，用 SendMessage 讓**同一個**實作 agent 修（延續 context），opus 再審一次。最多一輪，還不過就停下來給使用者決定。
+5. **回報**：給使用者改了哪些檔、review 結論、守門指令結果。等使用者核對後才勾 `任務.md`。
 
 切版任務另派「切版比對員」（model `opus`）：用無頭瀏覽器實測量數值對設計稿（手機與桌機），與 code review 分開跑。
 
@@ -16,20 +17,20 @@
 
 寫每一段 code 前照這個順序：
 
-1. **先找再寫**：grep 專案 `composables/`、`utils/`、`stores/`、框架內建（cookie、head、route、device）、已安裝套件。既有的就用；行為不合就改既有的，不另寫一份。
+1. **先找再寫**：grep 專案的共用行為目錄、utils、狀態層、框架內建（cookie、head、route、device）、已安裝套件。既有的就用；行為不合就改既有的，不另寫一份。
 2. **先寫設定表**：畫面上的欄位、選項、分類、分派，先寫成 array／map 常數，再用迴圈或查表處理；不用一串 if／switch。
-3. **邏輯寫成 pure function**：mapping、篩選、格式化、組網址、組參數、設定表的 transform 都寫成無副作用函式放 utils 或同層 `.ts`；不讀 store、cookie、`window`，輸入全部從參數來。
-4. **測試先行**：每個 pure function 先寫 vitest 測試（正常值、空值、邊界各一）再寫實作；測試跑綠才接進 store 或元件。store 與元件不先寫測試。
-5. **串接**：store 或元件只做呼叫與賦值；store 不碰 UI、不導頁；元件只吃 props／emit。
+3. **邏輯寫成 pure function**：mapping、篩選、格式化、組網址、組參數、設定表的 transform 都寫成無副作用函式放 utils 或同層獨立檔；不讀狀態層、cookie、`window`，輸入全部從參數來。
+4. **測試先行**：每個 pure function 先寫單元測試（正常值、空值、邊界各一）再寫實作；測試跑綠才接進狀態層或元件。狀態層與元件不先寫測試。
+5. **串接**：狀態層或元件只做呼叫與賦值；狀態層不碰 UI、不導頁；元件只吃 props／事件。
 6. **收尾**：API 失敗時 loading 收掉、state 設回安全值、錯誤讓使用者看得到；離開頁面或換條件時取消前一個請求。
 
 實作標準（違反列必修）：
 
-- 只動該則任務的檔。要動共用檔（共用 store、全站 CSS、其他頻道 layout）先停下來說明為什麼非動不可、會影響哪些頁。
-- 優先框架內建：`useHead`、`NuxtLink`、`definePageMeta`、`useRoute`、auto-import 能做的不手刻，不直接操作 DOM。
-- 不留全域副作用：layout 與頁面不宣告 `body` 這類全域樣式；頻道專屬 body 樣式用 `useHead` bodyAttrs。
+- 只動該則任務的檔。要動共用檔（共用狀態層、全站 CSS、其他頻道 layout）先停下來說明為什麼非動不可、會影響哪些頁。
+- 優先框架內建：框架能做的不手刻，不直接操作 DOM；內建清單見框架附錄。
+- 不留全域副作用：layout 與頁面不宣告 `body` 這類全域樣式；要改 body 走框架提供的 head 機制。
 - 元件放在「誰會用」那一層；多頁會用的不寫死內容，改吃 props。
-- 模板一個元素只扛一件事；裝飾差異用 Tailwind variant，不在模板算 index。
+- 模板一個元素只扛一件事；裝飾差異用樣式 variant，不在模板算 index。
 - 示例網址、文案、欄位名照規格，不自己編。
 - 註解只寫為什麼、一句話、只描述現況；不留註解掉的 code、不寫待辦、不寫另一種做法。
 - 讀既有 code 時以程式邏輯、呼叫端與型別為準，註解只當線索；不一致時相信 code 並回報。
@@ -40,7 +41,8 @@
 - 只審 diff；先讀整份規格；以 code 為準、註解只當線索。
 - 照 `code-review-checklist.md` 逐節查，輸出格式照該檔開頭。
 - 違反實作標準是必修，可讀性是建議；不稱讚、不總結。
+- 每條必修多標一欄「可機械化」：lint／測試／架構限制／否。標的是這類錯能不能靠工具在提交前擋下，不是這次怎麼修。
 
 ## 守門指令
 
-照 repo 的 package.json scripts：lint、lint:css、test、typecheck 有哪個跑哪個。實作 agent 回報時附指令與結果，失敗就照實說，不說「大致通過」。
+照 repo 的 package.json scripts：lint、lint:css、test、typecheck 有哪個跑哪個。主 agent 與實作 agent 回報時都附指令與結果，失敗就照實說，不說「大致通過」。

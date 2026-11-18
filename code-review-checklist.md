@@ -2,6 +2,7 @@
 
 > 實作迴圈的 review 環節用（流程見 `sdd/impl-loop.md`）。規則出處是 `engineering-style.md`，這裡只列「怎麼查」。
 > 只審這次的 diff 與新增檔，不審既有檔；審之前先讀整份規格當對照。
+> 本檔只列與框架無關的檢查；repo 有框架附錄（`frameworks/<框架>.md`）時，附錄末節「review 加查」一併查。
 > 判斷 code 行為以程式邏輯、呼叫端與型別為準，註解只當線索；註解與 code 不一致時相信 code，並列成問題。
 
 ## 輸出格式
@@ -22,7 +23,7 @@
 ### 2. 資安
 
 - `.env` 值、憑證、cookie 有沒有進 code 或 log。
-- `v-html`、未轉義的使用者輸入、網址參數直接拿來用。
+- 原始 HTML 直出、未轉義的使用者輸入、網址參數直接拿來用。
 - `target="_blank"` 缺 `rel="noopener"`。
 - 外部 webhook、API base 寫死在元件內。
 
@@ -35,22 +36,22 @@
 ### 4. 既有工具有沒有先找
 
 - cookie、head、route、device 判斷：框架內建有沒有用。
-- observer、捲動、分享、格式化、地區資料：專案 `composables/`、`utils/` 有沒有同功能的。
+- observer、捲動、分享、格式化、地區資料：專案的共用行為目錄、utils 有沒有同功能的。
 - 同功能兩份且行為不一致：必修，合併成一份。
 
 ### 5. 分層與責任
 
-- store 裡有沒有 Dialog、HTML 字串、`router.push`、DOM event、環境判斷。
-- utils 有沒有 import store 或碰 reactive。
-- 子元件有沒有直接讀 store；共用元件是否只走 props／emit。
-- Web／M 版有沒有兩份幾乎相同的 script。
-- 父子有沒有各掛一個 watch 對同一條件打同一支 API。
+- 狀態層裡有沒有 Dialog、HTML 字串、導頁、DOM event、環境判斷。
+- utils 有沒有 import 狀態層或碰 reactive 狀態。
+- 子元件有沒有直接讀狀態層；共用元件是否只走 props／事件。
+- 兩個版型有沒有兩份幾乎相同的邏輯。
+- 父子有沒有各自監聽同一條件打同一支 API。
 
 ### 6. 主軸三條
 
 - **Table-driven**：一串同型 if／switch 分派，應改查表。
-- **Pure function**：mapping、篩選、格式化、組參數有沒有抽成無副作用函式；函式內有沒有偷讀 store、cookie、`window`。
-- **測試**：新增的 pure function 有沒有 vitest；測試有沒有先於實作（看 commit 順序或 PR 說明）。
+- **Pure function**：mapping、篩選、格式化、組參數有沒有抽成無副作用函式；函式內有沒有偷讀狀態層、cookie、`window`。
+- **測試**：新增的 pure function 有沒有單元測試；測試有沒有先於實作（看 commit 順序或 PR 說明）。
 
 ### 7. 錯誤處理與非同步
 
@@ -63,15 +64,14 @@
 
 - 該拆沒拆（script 過長且混多種職責）、不該拆硬拆。
 - 元件放在「誰會用」那一層；多頁會用的不寫死內容。
-- 一個元素只扛一件事；`v-if`／`v-else` 配對一眼看得出。
-- 裝飾差異用 Tailwind variant，不在模板算 index。
-- 樣式只用 repo 斷點前綴與 token；同組 utility 重複三次以上才抽。
-- `<style scoped>` 空殼、全域選擇器（`body`）。
+- 一個元素只扛一件事；條件分支的配對一眼看得出。
+- 裝飾差異用樣式 variant，不在模板算 index。
+- 樣式只用 repo 的 token；全域選擇器（`body`）。
 
 ### 9. 效能
 
 - SSR 不該有的 client-only 計算。
-- 多餘的 watch／computed；`watch` 包在 `onMounted` 裡。
+- 多餘的監聽與衍生值。
 - 重複請求；大圖沒 lazy；每次 render 重建物件或函式。
 
 ### 10. 可讀性與更簡解法

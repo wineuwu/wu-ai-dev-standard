@@ -6,7 +6,8 @@
 |---|---|
 | `engineering-style.md` | 實作風格：跟隨 repo 慣例、Table-driven UI、pure function 優先與測試先行 |
 | `code-review-checklist.md` | review 環節逐條對照用 |
-| `sdd/workflow.md` | 流程：實作大綱 → 逐則任務 → 實作迴圈（實作 / review / 修正）→ 歸檔 |
+| `frameworks/<框架>.md` | 框架專屬寫法與 review 加查項；`/sdd` 依 repo 的 package.json 按需載入，目前有 `vue-nuxt.md` |
+| `sdd/workflow.md` | 流程：實作大綱 → 逐則任務 → 實作迴圈（實作 / 守門 / review / 修正）→ 歸檔 |
 | `sdd/impl-loop.md` | 實作迴圈細則：誰做、誰審、審什麼、修幾輪 |
 | `sdd/templates/` | 規格、任務、issue 範本 |
 | `commands/sdd.md` | `/sdd` 指令本體，`~/.claude/commands/sdd.md` 引用這支 |
