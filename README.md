@@ -10,6 +10,16 @@
 | `sdd/workflow.md` | 流程：實作大綱 → 逐則任務 → 實作迴圈（實作 / 守門 / review / 修正）→ 歸檔 |
 | `sdd/impl-loop.md` | 實作迴圈細則：誰做、誰審、審什麼、修幾輪 |
 | `sdd/templates/` | 規格、任務、issue 範本 |
-| `commands/sdd.md` | `/sdd` 指令本體，`~/.claude/commands/sdd.md` 引用這支 |
+| `SKILL.md` | `/sdd` 指令本體；把 repo 連結到 `~/.claude/skills/sdd` 即生效 |
 
-全域 CLAUDE.md 用 `@/Users/winnie/dev-standards/engineering-style.md` 引用。
+## 安裝
+
+clone 到任何位置都可以，路徑由 skill 機制在執行時自動帶入。
+
+```
+git clone https://gitea.housefun.com.tw/G8451/dev-standards.git
+mkdir -p ~/.claude/skills
+ln -s "$(pwd)/dev-standards" ~/.claude/skills/sdd
+```
+
+之後在任何 repo 打 `/sdd` 就會載入。要讓所有對話都套用實作風格，在全域 CLAUDE.md 加一行 `@<clone 位置>/engineering-style.md`。

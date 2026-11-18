@@ -1,7 +1,7 @@
 # 實作風格
 
 > 給 AI 與自己在寫 code 前讀的規則。流程面見 `sdd/workflow.md`，review 逐條對照用 `code-review-checklist.md`。
-> 本檔只放與框架無關的規則；框架專屬寫法在 `frameworks/<框架>.md`，由 `commands/sdd.md` 依 repo 按需載入。
+> 本檔只放與框架無關的規則；框架專屬寫法在 `frameworks/<框架>.md`，由 `SKILL.md` 依 repo 按需載入。
 > 標記：【既有】＝從實際 code 歸納出來的習慣；【目標】＝新定的規則，新 code 遵守，舊 code 不回頭改。
 
 ## 總綱：三條主軸
