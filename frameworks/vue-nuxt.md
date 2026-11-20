@@ -65,3 +65,4 @@
 - 多餘的 watch／computed；`watch` 包在 `onMounted` 裡。
 - 元件取 store 有沒有用 `storeToRefs`；store 內有沒有 `router.push`。
 - 同組 Tailwind utility 重複三次以上才抽；斷點只用 repo 前綴。
+- 同一斷點前綴下 `hidden` 之後的其他 utility（`m:hidden m:h-[40px]`）是死 class，刪。

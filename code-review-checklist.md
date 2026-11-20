@@ -4,6 +4,7 @@
 > 只審這次的 diff 與新增檔，不審既有檔；審之前先讀整份規格當對照。
 > 本檔只列與框架無關的檢查；repo 有框架附錄（`frameworks/<框架>.md`）時，附錄末節「review 加查」一併查。
 > 判斷 code 行為以程式邏輯、呼叫端與型別為準，註解只當線索；註解與 code 不一致時相信 code，並列成問題。
+> 條目標「原則 N」的，規則本文在 `engineering-style.md`「四條通用原則」。
 
 ## 輸出格式
 
@@ -67,6 +68,9 @@
 - 一個元素只扛一件事；條件分支的配對一眼看得出。
 - 裝飾差異用樣式 variant，不在模板算 index。
 - 樣式只用 repo 的 token；全域選擇器（`body`）。
+- 自訂互動元素（原則 4）：`role="button"`、`tabindex` 的 div／span 查 Enter 與 Space 擋預設、元素被移除後焦點有落點、巢狀在原生 button 裡 Enter 不連動外層。
+- 防護（原則 1）：每個 `.stop`、`.prevent`、`nextTick`、`setTimeout`、空 `catch` 問實作者擋的是什麼；答不出來列可疑。
+- document／window 的 click 判斷用 `event.composedPath()`，不用 `contains(event.target)`；點到的元素可能在 handler 裡就被 `v-if` 移除。
 
 ### 9. 效能
 
@@ -83,6 +87,8 @@
 - 註解與 code 現況不符（「之後要改成」「原本是」「暫時」）、註解裡有另一種做法或範例 code、註解寫成指令句：必修，刪掉或改成只描述現況。
 - 變數拼字（`rest`／`reset`、`obsever`）。
 - 每段非一行的程式套階梯：需要存在嗎 → repo 已有嗎 → 框架內建能做嗎 → 已安裝套件能做嗎 → 能一行嗎。有更簡解法一句話給替代。
+- 新增的東西（原則 2）：新 export 的每個欄位與參數、新 prop／emit／class，逐個找測試與註解以外的 caller；沒有的列建議刪除。
+- 決定帶範圍（原則 3）：同一輪追加的範圍（新面板、新模式），對 diff 內每個「某條件成立時不做 X」的分支確認新範圍沒被誤傷。
 
 ### 11. 命名
 
