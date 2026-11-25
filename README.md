@@ -9,7 +9,7 @@
 | `frameworks/<框架>.md` | 框架專屬寫法與 review 加查項；`/sdd` 依 repo 的 package.json 按需載入，目前有 `vue-nuxt.md` |
 | `sdd/workflow.md` | 流程：實作大綱 → 逐則任務 → 實作迴圈（實作 / 守門 / review / 修正）→ 歸檔 |
 | `sdd/impl-loop.md` | 實作迴圈細則：誰做、誰審、審什麼、修幾輪 |
-| `sdd/templates/` | 規格、任務、issue 範本 |
+| `sdd/templates/` | 規格、任務、PR 描述範本 |
 | `SKILL.md` | `/sdd` 指令本體；把 repo 連結到 `~/.claude/skills/sdd` 即生效 |
 
 ## 安裝
