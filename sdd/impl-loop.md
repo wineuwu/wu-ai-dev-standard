@@ -7,7 +7,7 @@
 
 1. **實作**：派實作 agent（model `opus`）。prompt 內容：該則 `規格.md` 全文、`任務.md` 這一條、repo 的 AGENTS.md／README 路徑、`engineering-style.md` 路徑、repo 有框架附錄時加 `frameworks/<框架>.md` 路徑、下方「實作 code 模式」全文。要求回報改了哪些檔、跑了哪些守門指令、測試結果。
 2. **守門**：主 agent 自己跑一次守門指令，不採信實作 agent 的回報。全綠才派 review；有紅的退回同一個實作 agent 修。repo 缺哪些指令（如沒有 typecheck）在回報裡照實列，不默默略過。
-3. **review**：派 review agent（model `opus`）。只讀 code 不跑指令；只審這次的 diff（`git diff` 加新增檔），不審既有檔；先讀整份 `規格.md` 當對照。prompt 內容：`code-review-checklist.md` 全文；repo 有框架附錄時加附錄路徑。
+3. **review**：派 review agent（model `opus`）。只讀 code 不跑指令。prompt 內容：該則 `規格.md` 全文、`code-review-checklist.md` 全文、`engineering-style.md` 路徑、repo 有框架附錄時加附錄路徑、主 agent 跑的 `git log --oneline <base>..HEAD` 結果、下方「review 前提」全文。
 4. **修正**：有必修項目時，用 SendMessage 讓**同一個**實作 agent 修（延續 context），opus 再審一次。最多一輪，還不過就停下來給使用者決定。
 5. **E2E 驗收**（任務標「介面邏輯」才做）：守門全綠後派 E2E 驗收員（model `opus`），與 review 並行。prompt 內容：該則 `規格.md` 全文、`任務.md` 這一條與驗收條件、使用者給的 dev server 網址、下方「E2E 驗收員」全文。有失敗項目時與 review 必修一起退回同一個實作 agent 修，修完重跑失敗的那幾條。
 6. **回報**：給使用者改了哪些檔、review 結論、守門指令結果、E2E 每條驗收條件的通過／失敗。等使用者核對後才勾 `任務.md`。
@@ -35,7 +35,7 @@
 
 實作標準（違反列必修）。寫法規則全在 `engineering-style.md` 與框架附錄，這裡只列流程專屬的：
 
-- 只動該則任務的檔。要動共用檔（共用狀態層、全站 CSS、其他頻道 layout）先停下來說明為什麼非動不可、會影響哪些頁。
+- 只動該則任務的檔。要動共用檔（共用狀態層、全站 CSS、其他頻道 layout）先停下來說明為什麼非動不可、會影響哪些頁。改了共用元件或 export 的契約（props、emit、回傳欄位、參數）時，grep 全部呼叫端一併改，並在回報列出。
 - 示例網址、文案、欄位名照規格，不自己編。
 - 規格的範例與規則條文不一致時，照規則條文做，不照範例；回報時指出哪句範例要改。
 - 讀既有 code 時以程式邏輯、呼叫端與型別為準，註解只當線索；不一致時相信 code 並回報。
@@ -43,9 +43,10 @@
 
 ## review 前提（貼進 review agent 的 prompt）
 
-- 只審 diff；先讀整份規格；以 code 為準、註解只當線索。
+- 先讀整份規格當對照。問題只列在這次的 diff（`git diff` 加新增檔）內，不審既有檔；但 diff 新增或改動的 props、emit、export 契約，以及寫入共用狀態的非同步回應，要追到 diff 外的呼叫端、接收端與該 repo 的導航取消機制，漏改的呼叫端與沒接上的接收端列必修。
+- 以 code 為準、註解只當線索。
 - 照 `code-review-checklist.md` 逐節查，輸出格式照該檔開頭。
-- 違反實作標準是必修，可讀性是建議；不稱讚、不總結。
+- 事實錯、違反 `engineering-style.md`、框架附錄、本檔實作標準是必修；可讀性是建議；不稱讚、不總結。
 - 每條必修多標一欄「可機械化」：lint／測試／架構限制／否。標的是這類錯能不能靠工具在提交前擋下，不是這次怎麼修。
 
 ## 守門指令
