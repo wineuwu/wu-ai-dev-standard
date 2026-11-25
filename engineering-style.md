@@ -18,7 +18,7 @@
 
 ### 分層與資料流
 
-- **Rule**：UI（page／component）→ 狀態層（store 或共用行為）→ API 封裝層 → utils（pure）。資料往下流，事件往上傳；utils 不碰 reactive 狀態，不 import 狀態層。
+- **Rule**：UI（page／component）→ 狀態層（store 或共用行為）→ API 封裝層 → utils（pure）。資料往下流，事件往上傳；utils 不碰 reactive 狀態，不 import 狀態層。pure function 放 utils，不放狀態層目錄；狀態層目錄下的檔只讓同一個狀態層 import，元件要用的從狀態層本體拿。
 - **Example**：元件呼叫狀態層的 `fetchList()`，狀態層呼叫 repo 的 API 封裝取資料，再用 `toListItems(res)` 這類 pure function 整形後寫進 state。
 - **Anti-pattern**：狀態層裡開 Dialog、拼 HTML 字串、導頁；狀態層自己判斷環境切 API base。這些是既有 code 裡出現過的，新 code 不做。
 
@@ -66,7 +66,7 @@
 
 - 狀態層不做 UI（Dialog、HTML、alert）、不導頁、不讀 DOM event；這些留在元件，狀態層只回傳結果讓元件決定。
 - 常數與型別跟著狀態層匯出，頁面從狀態層檔 import。
-- 狀態層之間可以直接呼叫，但方向固定（列表用搜尋，不反向）。
+- 狀態層之間只能下游呼叫上游（列表用搜尋，不反向）；同層兩個模組要共用的東西抽到第三個共用檔，不互相 import。
 - 狀態層的 action 變多時，依職責拆成同目錄下的共用行為檔，本體只組合。
 - 元件要改狀態層的值，走狀態層的 setter 或 action，不直接賦值 state。
 
