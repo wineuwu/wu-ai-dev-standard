@@ -11,4 +11,4 @@ description: 載入 SDD 工作紀律（大綱 → 提案 → 實作迴圈 → �
 
 實作風格規則在 ${CLAUDE_SKILL_DIR}/engineering-style.md。
 
-框架附錄按需載入：用 `git rev-parse --show-toplevel` 找到 repo 後看 package.json 的 dependencies，有 `vue` 或 `nuxt` 就再讀 ${CLAUDE_SKILL_DIR}/frameworks/vue-nuxt.md；沒有對應附錄的框架就不讀、不猜。派實作與 review agent 時，附錄路徑一併貼進 prompt。
+框架附錄按需載入：用 `git rev-parse --show-toplevel` 找到 repo 後看 package.json 的 dependencies，有 `vue` 或 `nuxt` 就再讀 ${CLAUDE_SKILL_DIR}/frameworks/vue-nuxt.md；沒有對應附錄的框架就不讀、不猜。

@@ -10,7 +10,7 @@
 3. **review**：派 review agent（model `opus`）。只讀 code 不跑指令。prompt 內容：該則 `規格.md` 全文、`code-review-checklist.md` 全文、`engineering-style.md` 路徑、repo 有框架附錄時加附錄路徑、主 agent 跑的 `git log --oneline <base>..HEAD` 結果、下方「review 前提」全文。
 4. **修正**：有必修項目時，用 SendMessage 讓**同一個**實作 agent 修（延續 context），opus 再審一次。最多一輪，還不過就停下來給使用者決定。
 5. **E2E 驗收**（任務標「介面邏輯」才做）：守門全綠後派 E2E 驗收員（model `opus`），與 review 並行。prompt 內容：該則 `規格.md` 全文、`任務.md` 這一條與驗收條件、使用者給的 dev server 網址、下方「E2E 驗收員」全文。有失敗項目時與 review 必修一起退回同一個實作 agent 修，修完重跑失敗的那幾條。
-6. **回報**：給使用者改了哪些檔、review 結論、守門指令結果、E2E 每條驗收條件的通過／失敗。等使用者核對後才勾 `任務.md`。
+6. **回報**：給使用者改了哪些檔、review 結論、守門指令結果、E2E 每條驗收條件的通過／失敗。等使用者核對後才勾 `任務.md`，勾完再看一眼確認真的改到了。
 
 切版任務另派「切版比對員」（model `opus`）：用無頭瀏覽器實測量數值對設計稿（手機與桌機），與 code review 分開跑。
 
