@@ -32,7 +32,7 @@
 ### 3. 專案規則與改動範圍
 
 - 照該 repo 的 AGENTS.md／README（樣式規範、API 層位置、SSR 資料在哪抓）。
-- 只動該則任務的檔；動到共用檔（共用 store、全站 CSS、其他頻道 layout）要有說明。改了共用契約的，全部呼叫端有沒有一併改。
+- 只動該則任務的檔；動到共用檔（共用 store、全站 CSS、其他功能區的 layout）要有說明。改了共用契約的，全部呼叫端有沒有一併改。
 - 同一 repo 有多種並存寫法時，新 code 用的是較新那種。
 
 ### 4. 既有工具有沒有先找
@@ -53,7 +53,7 @@
 
 - **Table-driven**：一串同型 if／switch 分派，應改查表。
 - **Pure function**：mapping、篩選、格式化、組參數有沒有抽成無副作用函式；函式內有沒有偷讀狀態層、cookie、`window`。
-- **測試**：新增的 pure function 有沒有單元測試；測試有沒有先於實作（看 commit 順序或 PR 說明）。
+- **測試**：新增的 pure function 有沒有單元測試；測試有沒有先於實作（看實作 agent 的回報）。
 
 ### 7. 錯誤處理與非同步
 
@@ -95,6 +95,6 @@
 - 常數 UPPER_SNAKE、型別 PascalCase。
 - `use` 檔只匯出 `use` 函式。
 
-### 12. Commit
+### 12. 任務外改動
 
-- 照 `sdd/impl-loop.md` 實作標準的 commit 條：一件事一筆、結構與行為分兩筆、沒夾帶任務外的改動。
+- diff 沒夾帶任務外的改動。

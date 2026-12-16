@@ -7,7 +7,7 @@
 | `engineering-style.md` | 實作風格：跟隨 repo 慣例、Table-driven UI、pure function 優先與測試先行 |
 | `code-review-checklist.md` | review 環節逐條對照用 |
 | `frameworks/<框架>.md` | 框架專屬寫法與 review 加查項；`/sdd` 依 repo 的 package.json 按需載入，目前有 `vue-nuxt.md` |
-| `sdd/workflow.md` | 流程：實作大綱 → 逐則任務 → 實作迴圈（實作 / 守門 / review / 修正）→ 歸檔 |
+| `sdd/workflow.md` | 流程：大綱 → 提案 → 實作 → 歸檔 |
 | `sdd/impl-loop.md` | 實作迴圈細則：誰做、誰審、審什麼、修幾輪 |
 | `sdd/templates/` | 規格、任務、PR 描述範本 |
 | `SKILL.md` | `/sdd` 指令本體；把 repo 連結到 `~/.claude/skills/sdd` 即生效 |
@@ -17,7 +17,7 @@
 clone 到任何位置都可以，路徑由 skill 機制在執行時自動帶入。
 
 ```
-git clone https://gitea.housefun.com.tw/G8451/dev-standards.git
+git clone <這個 repo 的網址>
 mkdir -p ~/.claude/skills
 ln -s "$(pwd)/dev-standards" ~/.claude/skills/sdd
 ```
