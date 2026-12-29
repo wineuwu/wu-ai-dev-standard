@@ -18,6 +18,8 @@
 
 clone 到任何位置都可以，路徑由 skill 機制在執行時自動帶入。
 
+Claude Code 把 `~/.claude/skills/` 底下每個資料夾當成一支指令，讀裡面的 `SKILL.md`。這個 repo 用 symlink（只記著實際位置的捷徑）接過去，不複製檔案：repo 根目錄是 `/sdd`，`skills/<名稱>/` 各是一支獨立指令，每支各連一條。
+
 ```
 git clone <這個 repo 的網址>
 mkdir -p ~/.claude/skills
@@ -25,4 +27,18 @@ ln -s "$(pwd)/dev-standards" ~/.claude/skills/sdd
 ln -s "$(pwd)/dev-standards/skills/explain-diff-html" ~/.claude/skills/explain-diff-html
 ```
 
-之後在任何 repo 打 `/sdd` 就會載入。要讓所有對話都套用實作風格，在全域 CLAUDE.md 加一行 `@<clone 位置>/engineering-style.md`。
+之後在任何 repo 打 `/sdd` 或 `/explain-diff-html` 就會載入。要讓所有對話都套用實作風格，在全域 CLAUDE.md 加一行 `@<clone 位置>/engineering-style.md`。
+
+- 確認有沒有接上：`ls -l ~/.claude/skills`，每條連結後面會列出它指到的位置。
+- 改 repo 裡的檔案直接生效，不用重新連結。
+- 連結在 repo 之外、不進版控，換電腦要重跑上面的 `ln -s`。
+
+### 指令的來源
+
+- `explain-diff-html`：改自 Geoffrey Litt 公開的 gist <https://gist.github.com/geoffreylitt/a29df1b5f9865506e8952488eac3d524>。四段結構與圖解規則照原文，Format 段另有自己的調整（輸出語言、存檔位置、看完詢問刪除）。
+
+### 新增一支指令
+
+1. 建 `skills/<名稱>/SKILL.md`。開頭 frontmatter（檔案最上方用 `---` 夾起來的設定）的 `name` 是指令名稱，`description` 寫什麼時候該用。
+2. 在 repo 根目錄跑 `ln -s "$(pwd)/skills/<名稱>" ~/.claude/skills/<名稱>`。
+3. 上方檔案表格補一列，安裝指令補一行。
