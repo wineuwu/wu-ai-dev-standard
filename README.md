@@ -8,8 +8,9 @@
 | `code-review-checklist.md` | review 環節逐條對照用 |
 | `frameworks/<框架>.md` | 框架專屬寫法與 review 加查項；`/sdd` 依 repo 的 package.json 按需載入，目前有 `vue-nuxt.md` |
 | `sdd/workflow.md` | 流程：大綱 → 提案 → 實作 → 歸檔 |
-| `sdd/impl-loop.md` | 實作迴圈細則：誰做、誰審、審什麼、修幾輪 |
+| `sdd/impl-loop.md` | 實作迴圈細則：誰做、誰審、審什麼、修幾輪、何時停下來等使用者（依則的類型而不同） |
 | `sdd/templates/` | 規格、任務、PR 描述範本 |
+| `review-log.md` | 各則歸檔時累積的通用問題紀錄：哪類錯、哪道檢查抓到；不帶專案背景 |
 | `SKILL.md` | `/sdd` 指令本體；把 repo 連結到 `~/.claude/skills/sdd` 即生效 |
 
 ## 安裝

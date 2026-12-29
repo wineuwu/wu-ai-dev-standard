@@ -10,7 +10,7 @@
 
 - 只回問題清單，每條：`檔案:行號` ＋ 哪裡錯 ＋ 建議改法 ＋ 必修／建議。
 - 排序：事實錯 → 違規 → 可讀性。
-- 沒問題回「無問題」；另附一行「查證屬實不用動」列出確認過沒問題的疑點。
+- 沒問題回「無問題」；另附兩行：「查證屬實不用動」列出確認過沒問題的疑點、「查過的範圍」列出讀了哪些檔、追了哪些 diff 外的呼叫端與接收端。
 - 不稱讚、不總結。
 
 ## 檢查順序（按後果排）
@@ -69,7 +69,7 @@
 - 裝飾差異用樣式 variant，不在模板算 index。
 - 樣式只用 repo 的 token；元件內不宣告 `body` 這類全域選擇器。
 - 自訂互動元素（原則 4）：`role="button"`、`tabindex` 的 div／span 查 Enter 與 Space 擋預設、元素被移除後焦點有落點、巢狀在原生 button 裡 Enter 不連動外層。
-- 防護（原則 1）：每個 `.stop`、`.prevent`、`nextTick`、`setTimeout`、空 `catch` 問實作者擋的是什麼；答不出來列可疑。
+- 防護（原則 1）：每個 `.stop`、`.prevent`、`nextTick`、`setTimeout`、空 `catch` 從 code、註解與實作 agent 的回報找它擋的是什麼；找不到列必修，要求說明或拿掉。
 - document／window 的 click 判斷用 `event.composedPath()`，不用 `contains(event.target)`；點到的元素可能在 handler 裡就被 `v-if` 移除。
 
 ### 9. 效能
