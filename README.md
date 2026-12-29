@@ -12,6 +12,7 @@
 | `sdd/templates/` | 規格、任務、PR 描述範本 |
 | `review-log.md` | 各則歸檔時累積的通用問題紀錄：哪類錯、哪道檢查抓到；不帶專案背景 |
 | `SKILL.md` | `/sdd` 指令本體；把 repo 連結到 `~/.claude/skills/sdd` 即生效 |
+| `skills/explain-diff-html/` | `/explain-diff-html` 指令：把 diff、分支或 PR 寫成單一 HTML 解說頁（背景、直覺、code 導覽、測驗）；與 `/sdd` 無關，各自連結 |
 
 ## 安裝
 
@@ -21,6 +22,7 @@ clone 到任何位置都可以，路徑由 skill 機制在執行時自動帶入�
 git clone <這個 repo 的網址>
 mkdir -p ~/.claude/skills
 ln -s "$(pwd)/dev-standards" ~/.claude/skills/sdd
+ln -s "$(pwd)/dev-standards/skills/explain-diff-html" ~/.claude/skills/explain-diff-html
 ```
 
 之後在任何 repo 打 `/sdd` 就會載入。要讓所有對話都套用實作風格，在全域 CLAUDE.md 加一行 `@<clone 位置>/engineering-style.md`。
