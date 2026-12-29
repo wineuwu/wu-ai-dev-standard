@@ -49,7 +49,7 @@
 
 - **Table-driven**：一串同型 if／switch 分派，應改查表。
 - **Pure function**：mapping、篩選、格式化、組參數有沒有抽成無副作用函式；函式內有沒有偷讀狀態層、cookie、`window`。
-- **測試**：新增的 pure function 有沒有單元測試；測試有沒有先於實作（看實作 agent 的回報）。
+- **測試**：新增的 pure function 有沒有單元測試。
 
 ### 7. 錯誤處理與非同步
 
