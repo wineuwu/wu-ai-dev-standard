@@ -1,6 +1,8 @@
 # dev-standards
 
-個人開發規範，套用在所有專案。不放任何專案的網址、帳號、憑證、環境變數值或內部路徑。
+依照自己的開發習慣與流程整理出來的規範：以 SDD（Spec-Driven Development，先寫規格、再照規格實作）為概念，規定與 AI 協作開發時怎麼走流程、怎麼實作、怎麼 review。
+
+適用於所有專案，不含敏感資訊。
 
 | 檔案 | 用途 |
 |---|---|
@@ -34,6 +36,26 @@ ln -s "$(pwd)/dev-standards/skills/review-pr" ~/.claude/skills/review-pr
 - 確認有沒有接上：`ls -l ~/.claude/skills`，每條連結後面會列出它指到的位置。
 - 改 repo 裡的檔案直接生效，不用重新連結。
 - 連結在 repo 之外、不進版控，換電腦要重跑上面的 `ln -s`。
+
+## 依自己的習慣調整
+
+這份規範反映的是作者個人的開發習慣，不一定適合每個人。想使用的話，建議先 fork（複製一份到自己的帳號底下），再依自己的習慣修改。
+
+一開始可以先沿用原本的流程，實際做過幾次需求、知道哪裡不順手之後，再回頭調整。
+
+| 想調整的事 | 改哪裡 |
+|---|---|
+| 寫 code 的偏好與取捨 | `engineering-style.md` |
+| review 要查哪些項目 | `code-review-checklist.md`；`/review-pr` 也讀這份，改一處兩邊都生效 |
+| 用的框架不是 Vue／Nuxt | 在 `frameworks/` 加一支自己框架的檔案，寫法參考 `vue-nuxt.md`；用不到的可以刪 |
+| 流程分幾個階段、每階段產出什麼 | `sdd/workflow.md` |
+| 誰做誰審、修幾輪、何時停下來問人、何時 commit | `sdd/impl-loop.md` |
+| 規格、任務、PR 描述的格式 | `sdd/templates/` |
+| 只想用其中一支指令 | 只連那一支的 symlink；`/explain-diff-html` 可以單獨用，`/review-pr` 要連同 `code-review-checklist.md` 一起留著 |
+
+- `review-log.md` 是作者自己累積的問題紀錄。清空表格內容、留下表頭，從自己的第一則開始累積。
+- 改的時候同一條規則只留在一個檔案，其他地方用一句話指過去，避免兩處寫得不一樣。
+- 流程檔之間會互相引用檔名與階段名稱，改名或刪檔後在 repo 裡搜尋舊名稱，把引用一併改掉。
 
 ### 指令的來源
 
