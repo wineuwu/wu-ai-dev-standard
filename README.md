@@ -4,6 +4,8 @@
 
 適用於所有專案，不含敏感資訊。
 
+介紹簡報：<https://wineuwu.github.io/slides/sdd-workflow/>（可下載 PDF）
+
 | 檔案 | 用途 |
 |---|---|
 | `engineering-style.md` | 實作風格：跟隨 repo 慣例、Table-driven UI、pure function 優先與測試先行 |
